@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropShift — Premium Dropshipping Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;--card:#1e1e2e;--card2:#252535;
+    --accent:#e8c547;--accent2:#f0d870;--text:#f0f0f8;--text2:#a0a0c0;--text3:#606080;
+    --border:#2a2a40;--success:#4ade80;--danger:#f87171;--info:#60a5fa;
+    --font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+    --r:12px;--r2:20px;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem}
+  .nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:2rem;height:64px}
+  .logo{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:-0.5px;cursor:pointer;white-space:nowrap}
+  .nav-links{display:flex;gap:0.25rem;flex:1}
+  .nav-link{padding:6px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text2);transition:all .2s;white-space:nowrap}
+  .nav-link:hover,.nav-link.active{color:var(--text);background:var(--bg3)}
+  .nav-link.active{color:var(--accent)}
+  .nav-actions{display:flex;align-items:center;gap:0.75rem}
+  .btn{padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;border:none;transition:all .2s;font-family:var(--font-body)}
+  .btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+  .btn-ghost:hover{color:var(--text);border-color:var(--text3)}
+  .btn-primary{background:var(--accent);color:#0a0a0f}
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+  .cart-btn{position:relative;background:var(--bg3);border:1px solid var(--border);padding:8px 16px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);transition:all .2s}
+  .cart-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .cart-badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#0a0a0f;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+  /* PAGES */
+  .page{display:none;animation:fadeIn .3s ease}
+  .page.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .container{max-width:1300px;margin:0 auto;padding:0 2rem}
+
+  /* HERO */
+  .hero{padding:80px 2rem 60px;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,197,71,0.12);border:1px solid rgba(232,197,71,0.3);color:var(--accent);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-bottom:1.5rem;letter-spacing:0.5px}
+  .hero h1{font-family:var(--font-display);font-size:54px;line-height:1.1;font-weight:700;margin-bottom:1.25rem}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:var(--text2);font-size:17px;line-height:1.7;margin-bottom:2rem;max-width:440px}
+  .hero-actions{display:flex;gap:1rem;align-items:center}
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .25s}
+  .hero-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .hero-card-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:42px;background:var(--bg3)}
+  .hero-card-info{padding:12px}
+  .hero-card-name{font-size:13px;font-weight:500;margin-bottom:4px}
+  .hero-card-price{font-size:14px;font-weight:700;color:var(--accent)}
+
+  /* STATS BAR */
+  .stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 2rem}
+  .stats-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+  .stat-item .stat-num{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--accent)}
+  .stat-item .stat-label{font-size:12px;color:var(--text3);margin-top:2px;letter-spacing:0.5px;text-transform:uppercase}
+
+  /* PRODUCTS */
+  .section{padding:60px 0}
+  .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem}
+  .section-title{font-family:var(--font-display);font-size:32px;font-weight:700}
+  .section-sub{color:var(--text2);font-size:14px;margin-top:4px}
+
+  /* FILTER BAR */
+  .filter-bar{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap;align-items:center}
+  .filter-chip{padding:6px 16px;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+  .filter-chip:hover,.filter-chip.active{background:var(--accent);color:#0a0a0f;border-color:var(--accent);font-weight:600}
+  .search-box{flex:1;min-width:200px;max-width:280px;position:relative}
+  .search-box input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 12px 8px 36px;border-radius:8px;font-size:13px;font-family:var(--font-body);outline:none}
+  .search-box input:focus{border-color:var(--accent)}
+  .search-box::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px}
+
+  /* PRODUCT GRID */
+  .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .product-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .25s;position:relative}
+  .product-card:hover{transform:translateY(-5px);border-color:rgba(232,197,71,0.4);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+  .product-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#0a0a0f;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:0.5px}
+  .product-badge.hot{background:var(--danger)}
+  .product-badge.new{background:var(--info)}
+  .product-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px;background:var(--bg3);transition:transform .3s}
+  .product-card:hover .product-img{transform:scale(1.05)}
+  .product-info{padding:16px}
+  .product-category{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+  .product-name{font-size:15px;font-weight:500;margin-bottom:8px;line-height:1.3}
+  .product-footer{display:flex;align-items:center;justify-content:space-between}
+  .product-price{font-size:18px;font-weight:700;color:var(--accent)}
+  .product-orig{font-size:12px;color:var(--text3);text-decoration:line-through;margin-left:6px}
+  .product-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text2)}
+  .add-to-cart{margin-top:12px;width:100%;padding:9px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;font-family:var(--font-body)}
+  .add-to-cart:hover{background:var(--accent);color:#0a0a0f;border-color:var(--accent)}
+
+  /* CART PAGE */
+  .cart-layout{display:grid;grid-template-columns:1fr 360px;gap:2rem;padding:40px 0}
+  .cart-items{display:flex;flex-direction:column;gap:12px}
+  .cart-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:16px}
+  .cart-item-img{width:64px;height:64px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+  .cart-item-info{flex:1}
+  .cart-item-name{font-size:15px;font-weight:500;margin-bottom:4px}
+  .cart-item-price{font-size:13px;color:var(--accent);font-weight:600}
+  .qty-control{display:flex;align-items:center;gap:8px}
+  .qty-btn{width:28px;height:28px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .qty-btn:hover{background:var(--accent);color:#0a0a0f;border-color:var(--accent)}
+  .qty-num{font-size:14px;font-weight:600;min-width:20px;text-align:center}
+  .remove-btn{background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:16px;padding:4px;transition:color .2s}
+  .remove-btn:hover{color:var(--danger)}
+
+  /* ORDER SUMMARY */
+  .order-summary{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;height:fit-content;position:sticky;top:80px}
+  .summary-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:20px}
+  .summary-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:12px;color:var(--text2)}
+  .summary-row.total{color:var(--text);font-weight:700;font-size:16px;border-top:1px solid var(--border);padding-top:12px;margin-top:8px}
+  .promo-input{display:flex;gap:8px;margin:16px 0}
+  .promo-input input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;font-family:var(--font-body);outline:none}
+  .promo-input input:focus{border-color:var(--accent)}
+  .checkout-btn{width:100%;padding:14px;background:var(--accent);color:#0a0a0f;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+  .checkout-btn:hover{background:var(--accent2);transform:translateY(-2px)}
+
+  /* PRODUCT DETAIL */
+  .product-detail{padding:40px 0;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .detail-img{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);height:400px;display:flex;align-items:center;justify-content:center;font-size:100px}
+  .detail-info .detail-category{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .detail-info h2{font-family:var(--font-display);font-size:36px;font-weight:700;margin-bottom:12px;line-height:1.2}
+  .detail-price{font-size:32px;font-weight:700;color:var(--accent);margin-bottom:8px}
+  .detail-rating{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:14px;color:var(--text2)}
+  .detail-desc{color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:24px}
+  .detail-features{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+  .feature-item{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+  .feature-icon{color:var(--success);font-size:14px}
+  .quantity-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+  .detail-actions{display:flex;gap:12px}
+  .btn-add{flex:1;padding:14px 24px;background:var(--accent);color:#0a0a0f;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+  .btn-add:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-wishlist{padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;font-size:18px;cursor:pointer;transition:all .2s}
+  .btn-wishlist:hover{border-color:var(--danger);color:var(--danger)}
+
+  /* CHECKOUT */
+  .checkout-layout{display:grid;grid-template-columns:1fr 380px;gap:2rem;padding:40px 0}
+  .checkout-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:28px}
+  .form-section{margin-bottom:28px}
+  .form-section-title{font-size:14px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-group.full{grid-column:1/-1}
+  .form-group label{font-size:12px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+  .form-group input,.form-group select{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none;transition:border-color .2s}
+  .form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+  .form-group select option{background:var(--bg2)}
+  .payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .payment-method{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;font-size:12px;font-weight:500;color:var(--text2)}
+  .payment-method:hover,.payment-method.selected{border-color:var(--accent);color:var(--accent);background:rgba(232,197,71,0.08)}
+  .payment-method .pm-icon{font-size:20px;margin-bottom:4px}
+
+  /* ADMIN */
+  .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+  .admin-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:24px 0}
+  .admin-logo{padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .admin-logo-text{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--accent)}
+  .admin-logo-sub{font-size:11px;color:var(--text3);margin-top:2px}
+  .sidebar-section{padding:8px 16px 4px;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+  .sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:14px;color:var(--text2);transition:all .2s;margin:0 8px;border-radius:8px}
+  .sidebar-item:hover{background:var(--bg3);color:var(--text)}
+  .sidebar-item.active{background:rgba(232,197,71,0.1);color:var(--accent);font-weight:500}
+  .sidebar-icon{font-size:16px;width:20px;text-align:center}
+  .admin-main{padding:32px;overflow-y:auto;background:var(--bg)}
+  .admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .admin-title{font-family:var(--font-display);font-size:28px;font-weight:700}
+  .admin-subtitle{color:var(--text2);font-size:14px;margin-top:4px}
+
+  /* ADMIN STATS */
+  .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;position:relative;overflow:hidden}
+  .stat-card-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+  .stat-card-value{font-family:var(--font-display);font-size:28px;font-weight:700;margin-bottom:6px}
+  .stat-card-change{font-size:12px;font-weight:500}
+  .stat-card-change.up{color:var(--success)}
+  .stat-card-change.down{color:var(--danger)}
+  .stat-card-icon{position:absolute;top:20px;right:20px;font-size:24px;opacity:0.3}
+
+  /* ADMIN TABLE */
+  .admin-table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:24px}
+  .table-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .table-title{font-size:16px;font-weight:600}
+  table{width:100%;border-collapse:collapse}
+  th{padding:12px 24px;text-align:left;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;background:var(--bg2)}
+  td{padding:14px 24px;font-size:14px;border-bottom:1px solid var(--border)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,0.02)}
+  .status-badge{display:inline-flex;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:0.3px}
+  .status-delivered{background:rgba(74,222,128,0.15);color:#4ade80}
+  .status-processing{background:rgba(232,197,71,0.15);color:var(--accent)}
+  .status-pending{background:rgba(96,165,250,0.15);color:#60a5fa}
+  .status-cancelled{background:rgba(248,113,113,0.15);color:#f87171}
+  .action-btn{background:transparent;border:1px solid var(--border);color:var(--text2);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;transition:all .2s;font-family:var(--font-body)}
+  .action-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* CHARTS */
+  .chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
+  .chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px}
+  .chart-title{font-size:15px;font-weight:600;margin-bottom:4px}
+  .chart-sub{font-size:12px;color:var(--text3);margin-bottom:20px}
+  .bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+  .bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+  .bar{width:100%;background:rgba(232,197,71,0.15);border-radius:4px 4px 0 0;transition:background .2s;cursor:pointer;min-height:8px}
+  .bar:hover{background:var(--accent)}
+  .bar-label{font-size:10px;color:var(--text3)}
+  .donut-chart{position:relative;width:120px;height:120px;margin:0 auto 16px}
+  .donut-svg{width:120px;height:120px}
+  .donut-hole{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .donut-val{font-size:18px;font-weight:700;color:var(--accent)}
+  .donut-lbl{font-size:10px;color:var(--text3)}
+  .legend{display:flex;flex-direction:column;gap:8px}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+  .legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+  /* SETTINGS */
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .settings-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px}
+  .settings-card.full{grid-column:1/-1}
+  .settings-card-title{font-size:16px;font-weight:600;margin-bottom:4px}
+  .settings-card-sub{font-size:13px;color:var(--text3);margin-bottom:20px}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+  .setting-row:last-child{border-bottom:none}
+  .setting-label{font-size:14px;font-weight:500}
+  .setting-desc{font-size:12px;color:var(--text3);margin-top:2px}
+  .toggle{position:relative;width:44px;height:24px;cursor:pointer}
+  .toggle input{opacity:0;width:0;height:0}
+  .toggle-slider{position:absolute;inset:0;background:var(--bg3);border:1px solid var(--border);border-radius:100px;transition:all .3s}
+  .toggle-slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;bottom:3px;background:var(--text3);border-radius:50%;transition:all .3s}
+  .toggle input:checked~.toggle-slider{background:rgba(232,197,71,0.2);border-color:var(--accent)}
+  .toggle input:checked~.toggle-slider::before{background:var(--accent);transform:translateX(20px)}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--success);padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;z-index:1000;transform:translateX(120%);transition:transform .3s;max-width:300px}
+  .toast.show{transform:translateX(0)}
+
+  /* EMPTY STATE */
+  .empty-state{text-align:center;padding:80px 20px}
+  .empty-icon{font-size:64px;margin-bottom:16px;opacity:0.5}
+  .empty-title{font-family:var(--font-display);font-size:24px;margin-bottom:8px}
+  .empty-sub{color:var(--text2);font-size:15px}
+
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 2rem 24px;margin-top:60px}
+  .footer-inner{max-width:1300px;margin:0 auto}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:40px}
+  .footer-brand .footer-logo{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--accent);margin-bottom:12px}
+  .footer-brand p{color:var(--text3);font-size:14px;line-height:1.7;max-width:280px}
+  .footer-col-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px}
+  .footer-link{display:block;font-size:14px;color:var(--text3);margin-bottom:8px;cursor:pointer;transition:color .2s}
+  .footer-link:hover{color:var(--accent)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+  .footer-copy{font-size:13px;color:var(--text3)}
+  .footer-badges{display:flex;gap:8px}
+  .footer-badge{background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:11px;color:var(--text3)}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:2rem}
+    .hero-visual{display:none}
+    .hero h1{font-size:38px}
+    .product-detail{grid-template-columns:1fr}
+    .cart-layout,.checkout-layout{grid-template-columns:1fr}
+    .admin-layout{grid-template-columns:1fr}
+    .admin-sidebar{display:none}
+    .admin-stats{grid-template-columns:repeat(2,1fr)}
+    .chart-grid{grid-template-columns:1fr}
+    .settings-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .stats-inner{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:600px){
+    .hero h1{font-size:30px}
+    .admin-stats{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">⚡ DropShift</div>
+    <div class="nav-links">
+      <div class="nav-link active" id="nav-home" onclick="showPage('home')">Home</div>
+      <div class="nav-link" id="nav-shop" onclick="showPage('shop')">Shop</div>
+      <div class="nav-link" id="nav-deals" onclick="filterAndShow('sale')">Deals</div>
+      <div class="nav-link" id="nav-admin" onclick="showPage('admin')">Admin ⚙️</div>
+    </div>
+    <div class="nav-actions">
+      <div class="cart-btn" onclick="showPage('cart')">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Free shipping on orders over $50</div>
+      <h1>Discover <span>Premium</span> Products at Wholesale Prices</h1>
+      <p>Curated collections from top global suppliers. Quality guaranteed, delivered to your door in 3–5 business days.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showPage('shop')">Shop Now →</button>
+        <button class="btn btn-ghost" onclick="filterAndShow('sale')">View Deals</button>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual"></div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat-item"><div class="stat-num">2,800+</div><div class="stat-label">Products Listed</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+      <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">Countries Served</div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Trending Now</div>
+          <div class="section-sub">Best sellers this week</div>
+        </div>
+        <button class="btn btn-ghost" onclick="showPage('shop')">View All →</button>
+      </div>
+      <div class="product-grid" id="trending-grid"></div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <div><div class="section-title">Shop by Category</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
+        <div onclick="filterAndShow('electronics')" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:36px;margin-bottom:10px">📱</div>
+          <div style="font-weight:600;font-size:15px">Electronics</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">142 products</div>
+        </div>
+        <div onclick="filterAndShow('fashion')" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:36px;margin-bottom:10px">👗</div>
+          <div style="font-weight:600;font-size:15px">Fashion</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">98 products</div>
+        </div>
+        <div onclick="filterAndShow('home')" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:36px;margin-bottom:10px">🏠</div>
+          <div style="font-weight:600;font-size:15px">Home & Living</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">76 products</div>
+        </div>
+        <div onclick="filterAndShow('beauty')" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:36px;margin-bottom:10px">💄</div>
+          <div style="font-weight:600;font-size:15px">Beauty</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">54 products</div>
+        </div>
+        <div onclick="filterAndShow('sale')" style="background:rgba(232,197,71,0.06);border:1px solid rgba(232,197,71,0.3);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='rgba(232,197,71,0.3)'">
+          <div style="font-size:36px;margin-bottom:10px">🏷️</div>
+          <div style="font-weight:600;font-size:15px;color:var(--accent)">On Sale</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Up to 40% off</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="section" style="padding-top:0">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:28px">🚚</span>
+          <div><div style="font-weight:600;font-size:14px">Fast Shipping</div><div style="font-size:12px;color:var(--text3)">3–5 business days</div></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:28px">🔒</span>
+          <div><div style="font-weight:600;font-size:14px">Secure Checkout</div><div style="font-size:12px;color:var(--text3)">256-bit SSL encryption</div></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:28px">↩️</span>
+          <div><div style="font-weight:600;font-size:14px">Easy Returns</div><div style="font-size:12px;color:var(--text3)">30-day return policy</div></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:28px">💬</span>
+          <div><div style="font-weight:600;font-size:14px">24/7 Support</div><div style="font-size:12px;color:var(--text3)">Chat & email support</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">⚡ DropShift</div>
+          <p>Premium dropshipping products from verified global suppliers. Quality you can trust, prices you'll love.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Shop</div>
+          <div class="footer-link" onclick="filterAndShow('electronics')">Electronics</div>
+          <div class="footer-link" onclick="filterAndShow('fashion')">Fashion</div>
+          <div class="footer-link" onclick="filterAndShow('home')">Home & Living</div>
+          <div class="footer-link" onclick="filterAndShow('beauty')">Beauty</div>
+          <div class="footer-link" onclick="filterAndShow('sale')">Deals</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-link">Track Order</div>
+          <div class="footer-link">Returns</div>
+          <div class="footer-link">Shipping Info</div>
+          <div class="footer-link">Contact Us</div>
+          <div class="footer-link">FAQ</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-link">About Us</div>
+          <div class="footer-link">Blog</div>
+          <div class="footer-link">Affiliate Program</div>
+          <div class="footer-link">Privacy Policy</div>
+          <div class="footer-link">Terms of Service</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 DropShift. All rights reserved.</div>
+        <div class="footer-badges">
+          <div class="footer-badge">💳 Visa</div>
+          <div class="footer-badge">💳 Mastercard</div>
+          <div class="footer-badge">🅿️ PayPal</div>
+          <div class="footer-badge">🍎 Apple Pay</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- SHOP PAGE -->
+<div class="page" id="page-shop">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">All Products</div>
+          <div class="section-sub" id="product-count-label">Showing all products</div>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-box"><input type="text" placeholder="Search products..." id="search-input" oninput="filterProducts()"></div>
+        <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-chip" onclick="setFilter('electronics',this)">Electronics</button>
+        <button class="filter-chip" onclick="setFilter('fashion',this)">Fashion</button>
+        <button class="filter-chip" onclick="setFilter('home',this)">Home & Living</button>
+        <button class="filter-chip" onclick="setFilter('beauty',this)">Beauty</button>
+        <button class="filter-chip" onclick="setFilter('sale',this)">On Sale</button>
+      </div>
+      <div class="product-grid" id="shop-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div class="page" id="page-product">
+  <div class="container">
+    <div style="padding:20px 0 0">
+      <span style="font-size:13px;color:var(--text3);cursor:pointer" onclick="history.back()">← Back</span>
+    </div>
+    <div class="product-detail" id="product-detail-content"></div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div class="container">
+    <div style="padding:40px 0 20px">
+      <div class="section-title">Your Cart</div>
+    </div>
+    <div class="cart-layout" id="cart-layout"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div class="page" id="page-checkout">
+  <div class="container">
+    <div style="padding:40px 0 20px">
+      <div class="section-title">Checkout</div>
+    </div>
+    <div class="checkout-layout">
+      <div class="checkout-form">
+        <div class="form-section">
+          <div class="form-section-title">Contact Information</div>
+          <div class="form-grid">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+            <div class="form-group full"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+            <div class="form-group full"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Shipping Address</div>
+          <div class="form-grid">
+            <div class="form-group full"><label>Street Address</label><input type="text" placeholder="123 Main Street"></div>
+            <div class="form-group full"><label>Apartment / Suite (optional)</label><input type="text" placeholder="Apt 4B"></div>
+            <div class="form-group"><label>City</label><input type="text" placeholder="New York"></div>
+            <div class="form-group"><label>State / Province</label><select><option>Select State</option><option>California</option><option>New York</option><option>Texas</option><option>Florida</option><option>Washington</option></select></div>
+            <div class="form-group"><label>ZIP / Postal Code</label><input type="text" placeholder="10001"></div>
+            <div class="form-group"><label>Country</label><select><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Germany</option></select></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Payment Method</div>
+          <div class="payment-methods">
+            <div class="payment-method selected" onclick="selectPayment(this)"><div class="pm-icon">💳</div>Credit Card</div>
+            <div class="payment-method" onclick="selectPayment(this)"><div class="pm-icon">🅿️</div>PayPal</div>
+            <div class="payment-method" onclick="selectPayment(this)"><div class="pm-icon">₿</div>Crypto</div>
+          </div>
+          <div style="margin-top:16px" class="form-grid">
+            <div class="form-group full"><label>Card Number</label><input type="text" placeholder="4242 4242 4242 4242"></div>
+            <div class="form-group"><label>Expiry Date</label><input type="text" placeholder="MM / YY"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123"></div>
+          </div>
+        </div>
+        <button class="checkout-btn" onclick="placeOrder()">Place Order — <span id="checkout-total">$0.00</span></button>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text3)">🔒 Secured by 256-bit SSL encryption · Free 30-day returns</div>
+      </div>
+      <div id="checkout-summary-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="admin-logo">
+        <div class="admin-logo-text">⚡ DropShift</div>
+        <div class="admin-logo-sub">Admin Dashboard</div>
+      </div>
+      <div class="sidebar-section">Main</div>
+      <div class="sidebar-item active" id="sb-overview" onclick="showAdmin('overview')"><span class="sidebar-icon">📊</span>Overview</div>
+      <div class="sidebar-item" id="sb-orders" onclick="showAdmin('orders')"><span class="sidebar-icon">📦</span>Orders</div>
+      <div class="sidebar-item" id="sb-products" onclick="showAdmin('products')"><span class="sidebar-icon">🏪</span>Products</div>
+      <div class="sidebar-item" id="sb-customers" onclick="showAdmin('customers')"><span class="sidebar-icon">👥</span>Customers</div>
+      <div class="sidebar-section">Management</div>
+      <div class="sidebar-item" id="sb-suppliers" onclick="showAdmin('suppliers')"><span class="sidebar-icon">🏭</span>Suppliers</div>
+      <div class="sidebar-item" id="sb-shipping" onclick="showAdmin('shipping')"><span class="sidebar-icon">🚚</span>Shipping</div>
+      <div class="sidebar-item" id="sb-analytics" onclick="showAdmin('analytics')"><span class="sidebar-icon">📈</span>Analytics</div>
+      <div class="sidebar-section">Settings</div>
+      <div class="sidebar-item" id="sb-settings" onclick="showAdmin('settings')"><span class="sidebar-icon">⚙️</span>Settings</div>
+      <div class="sidebar-item" id="sb-integrations" onclick="showAdmin('integrations')"><span class="sidebar-icon">🔗</span>Integrations</div>
+    </div>
+    <div class="admin-main" id="admin-content"></div>
+  </div>
+</div>
+
+<script>
+const products=[
+  {id:1,name:"Wireless Noise-Cancelling Headphones",category:"electronics",price:89.99,orig:149.99,rating:4.8,reviews:2341,emoji:"🎧",badge:"SALE",badgeType:"",desc:"Premium sound quality with 30-hour battery life and advanced noise cancellation technology. Perfect for travel, work, or leisure.",features:["30hr battery life","Active Noise Cancellation","Bluetooth 5.0","Foldable design","Built-in microphone"]},
+  {id:2,name:"Minimalist Leather Watch",category:"fashion",price:124.00,orig:null,rating:4.9,reviews:876,emoji:"⌚",badge:"NEW",badgeType:"new",desc:"Hand-crafted Italian leather strap with Swiss movement. Water resistant to 30m. A timeless piece for any occasion.",features:["Swiss movement","Genuine Italian leather","Water resistant 30m","Sapphire crystal glass","2-year warranty"]},
+  {id:3,name:"Smart LED Desk Lamp",category:"electronics",price:45.00,orig:65.00,rating:4.7,reviews:1203,emoji:"💡",badge:"SALE",badgeType:"",desc:"App-controlled LED lamp with 16M colors, wireless charging base, and USB-A port. Transform your workspace.",features:["16M color options","Wireless charging pad","Touch & app controls","USB-A charging port","Adjustable brightness"]},
+  {id:4,name:"Bamboo Yoga Mat",category:"home",price:38.99,orig:null,rating:4.6,reviews:654,emoji:"🧘",badge:"HOT",badgeType:"hot",desc:"Eco-friendly natural rubber base with bamboo microfiber top. Non-slip, 6mm thick. Ideal for all yoga styles.",features:["Eco-friendly materials","Non-slip rubber base","6mm cushioning","Carrying strap included","Machine washable"]},
+  {id:5,name:"Vitamin C Face Serum",category:"beauty",price:29.99,orig:49.99,rating:4.8,reviews:3421,emoji:"✨",badge:"SALE",badgeType:"",desc:"Brightening formula with 20% Vitamin C, hyaluronic acid, and niacinamide. Clinically proven to reduce dark spots.",features:["20% Vitamin C","Hyaluronic acid","Niacinamide","Fragrance free","Dermatologist tested"]},
+  {id:6,name:"Portable Blender",category:"home",price:35.00,orig:null,rating:4.5,reviews:987,emoji:"🥤",badge:"NEW",badgeType:"new",desc:"USB rechargeable blender with 6 blades and 380ml capacity. Perfect for smoothies, protein shakes, and more.",features:["USB-C rechargeable","380ml BPA-free bottle","6 stainless blades","Self-cleaning mode","Spill-proof lid"]},
+  {id:7,name:"Running Sneakers",category:"fashion",price:72.99,orig:99.99,rating:4.7,reviews:1543,emoji:"👟",badge:"SALE",badgeType:"",desc:"Lightweight mesh upper with responsive foam midsole. Ideal for daily runs up to marathon training.",features:["Breathable mesh upper","Responsive foam midsole","Rubber outsole","Reflective details","Available sizes 6-13"]},
+  {id:8,name:"Mechanical Keyboard",category:"electronics",price:149.00,orig:null,rating:4.9,reviews:2210,emoji:"⌨️",badge:"HOT",badgeType:"hot",desc:"Full RGB TKL mechanical keyboard with Cherry MX switches and CNC-machined aluminum frame. Built for professionals.",features:["Cherry MX Red switches","Full per-key RGB","CNC aluminum frame","USB-C detachable cable","N-key rollover"]},
+  {id:9,name:"Scented Candle Set",category:"home",price:22.99,orig:null,rating:4.6,reviews:445,emoji:"🕯️",badge:"",badgeType:"",desc:"Set of 4 hand-poured soy wax candles. 40hr burn time each. Scents: Lavender, Cedar, Vanilla, Ocean.",features:["Set of 4 candles","Hand-poured soy wax","40hr burn time each","Premium fragrance oils","Gift box included"]},
+  {id:10,name:"Protein Shaker Bottle",category:"beauty",price:18.99,orig:24.99,rating:4.4,reviews:2103,emoji:"💪",badge:"SALE",badgeType:"",desc:"Leak-proof 700ml shaker with stainless steel mixing ball. Dishwasher safe and BPA-free.",features:["700ml capacity","Leak-proof lid","Stainless mixing ball","Dishwasher safe","BPA-free Tritan plastic"]},
+  {id:11,name:"Polarized Sunglasses",category:"fashion",price:44.99,orig:null,rating:4.7,reviews:788,emoji:"🕶️",badge:"NEW",badgeType:"new",desc:"UV400 protection with polarized lenses. Lightweight TR90 frame. Available in 5 colors.",features:["UV400 protection","Polarized lenses","TR90 lightweight frame","Includes hard case","5 color options"]},
+  {id:12,name:"Portable Power Bank",category:"electronics",price:39.99,orig:59.99,rating:4.8,reviews:4562,emoji:"🔋",badge:"SALE",badgeType:"",desc:"20,000mAh ultra-slim power bank with 22.5W fast charging and 3 output ports. Never run out of battery.",features:["20,000mAh capacity","22.5W fast charge","3 output ports","LCD battery display","Airline approved"]},
+];
+
+let cart={};
+let currentFilter='all';
+let currentProductId=null;
+let detailQty=1;
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const navEl=document.getElementById('nav-'+page);
+  if(navEl)navEl.classList.add('active');
+  updateCartBadge();
+  if(page==='home')renderTrending();
+  if(page==='shop')renderShop();
+  if(page==='cart')renderCart();
+  if(page==='checkout')renderCheckout();
+  if(page==='admin')showAdmin('overview');
+  window.scrollTo(0,0);
+}
+
+function filterAndShow(f){
+  currentFilter=f;
+  showPage('shop');
+  setTimeout(()=>{
+    document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+    document.querySelectorAll('.filter-chip').forEach(c=>{
+      const t=c.textContent.toLowerCase();
+      if(f==='all'&&t==='all')c.classList.add('active');
+      if(f==='sale'&&t.includes('sale'))c.classList.add('active');
+      if(f!=='all'&&f!=='sale'&&t.includes(f))c.classList.add('active');
+    });
+    renderShop();
+  },50);
+}
+
+function renderProductCard(p,container){
+  const card=document.createElement('div');
+  card.className='product-card';
+  const discount=p.orig?Math.round((1-p.price/p.orig)*100):'';
+  card.innerHTML=`
+    ${p.badge?`<div class="product-badge ${p.badgeType}">${p.badge}${discount?' -'+discount+'%':''}</div>`:''}
+    <div class="product-img">${p.emoji}</div>
+    <div class="product-info">
+      <div class="product-category">${p.category}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-footer">
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <div class="product-price">$${p.price.toFixed(2)}</div>
+          ${p.orig?`<div class="product-orig">$${p.orig.toFixed(2)}</div>`:''}
+        </div>
+        <div class="product-rating">⭐ ${p.rating} (${p.reviews.toLocaleString()})</div>
+      </div>
+      <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+    </div>`;
+  card.addEventListener('click',()=>showProduct(p.id));
+  container.appendChild(card);
+}
+
+function renderTrending(){
+  const g=document.getElementById('trending-grid');
+  if(!g)return;
+  g.innerHTML='';
+  const hv=document.getElementById('hero-visual');
+  if(hv)hv.innerHTML='';
+  products.slice(0,8).forEach(p=>renderProductCard(p,g));
+  if(hv){
+    products.slice(0,4).forEach(p=>{
+      const div=document.createElement('div');
+      div.className='hero-card';
+      div.innerHTML=`<div class="hero-card-img">${p.emoji}</div><div class="hero-card-info"><div class="hero-card-name">${p.name.substring(0,22)}...</div><div class="hero-card-price">$${p.price.toFixed(2)}</div></div>`;
+      div.onclick=()=>showProduct(p.id);
+      hv.appendChild(div);
+    });
+  }
+}
+
+function renderShop(){
+  const g=document.getElementById('shop-grid');
+  if(!g)return;
+  g.innerHTML='';
+  const search=(document.getElementById('search-input')||{}).value||'';
+  let filtered=products;
+  if(currentFilter!=='all')filtered=filtered.filter(p=>currentFilter==='sale'?p.orig:p.category===currentFilter);
+  if(search)filtered=filtered.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())||p.category.toLowerCase().includes(search.toLowerCase()));
+  const label=document.getElementById('product-count-label');
+  if(label)label.textContent=`Showing ${filtered.length} product${filtered.length!==1?'s':''}`;
+  if(!filtered.length){
+    g.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><div class="empty-title">No products found</div><div class="empty-sub">Try a different search or filter</div></div>`;
+    return;
+  }
+  filtered.forEach(p=>renderProductCard(p,g));
+}
+
+function filterProducts(){renderShop();}
+
+function setFilter(f,el){
+  currentFilter=f;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderShop();
+}
+
+function showProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  currentProductId=id;
+  detailQty=1;
+  const c=document.getElementById('product-detail-content');
+  c.innerHTML=`
+    <div class="detail-img">${p.emoji}</div>
+    <div class="detail-info">
+      <div class="detail-category">${p.category}</div>
+      <h2>${p.name}</h2>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px">
+        <div class="detail-price">$${p.price.toFixed(2)}</div>
+        ${p.orig?`<div style="font-size:18px;color:var(--text3);text-decoration:line-through">$${p.orig.toFixed(2)}</div><div style="background:rgba(232,197,71,0.15);color:var(--accent);font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px">-${Math.round((1-p.price/p.orig)*100)}%</div>`:''}
+      </div>
+      <div class="detail-rating">⭐⭐⭐⭐⭐ <strong>${p.rating}</strong> <span style="color:var(--text3)">(${p.reviews.toLocaleString()} reviews)</span></div>
+      <p class="detail-desc">${p.desc}</p>
+      <div class="detail-features">
+        ${p.features.map(f=>`<div class="feature-item"><span class="feature-icon">✓</span>${f}</div>`).join('')}
+      </div>
+      <div class="quantity-row">
+        <span style="font-size:14px;color:var(--text2)">Quantity:</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeDetailQty(-1)">−</button>
+          <span class="qty-num" id="detail-qty">1</span>
+          <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn-add" onclick="addToCartFromDetail()">Add to Cart 🛒</button>
+        <button class="btn-wishlist">♡</button>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:16px;font-size:12px;color:var(--text3)">
+        <span>🚚 Free shipping over $50</span>
+        <span>↩️ 30-day returns</span>
+        <span>🔒 Secure checkout</span>
+      </div>
+    </div>`;
+  showPage('product');
+}
+
+function changeDetailQty(d){
+  detailQty=Math.max(1,detailQty+d);
+  const el=document.getElementById('detail-qty');
+  if(el)el.textContent=detailQty;
+}
+
+function addToCartFromDetail(){
+  if(currentProductId){
+    for(let i=0;i<detailQty;i++)addToCart(currentProductId);
+  }
+  detailQty=1;
+}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCartBadge();
+  showToast('Added to cart! 🛒');
+}
+
+function updateCartBadge(){
+  const total=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cart-count').textContent=total;
+}
+
+function renderCart(){
+  const layout=document.getElementById('cart-layout');
+  if(!layout)return;
+  const items=Object.entries(cart).filter(([k,v])=>v>0);
+  if(!items.length){
+    layout.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🛒</div><div class="empty-title">Your cart is empty</div><div class="empty-sub">Add some products to get started</div><br><button class="btn btn-primary" style="margin-top:16px" onclick="showPage('shop')">Browse Products →</button></div>`;
+    return;
+  }
+  const subtotal=items.reduce((s,[id,qty])=>{const p=products.find(x=>x.id==id);return s+(p?p.price*qty:0);},0);
+  const shipping=subtotal>=50?0:9.99;
+  const tax=subtotal*0.08;
+  const total=subtotal+shipping+tax;
+  document.getElementById('checkout-total').textContent='$'+total.toFixed(2);
+  layout.innerHTML=`
+    <div>
+      <div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:14px;color:var(--text2)">${items.reduce((s,[,q])=>s+q,0)} item(s)</span>
+        <button class="btn btn-ghost" onclick="showPage('shop')" style="font-size:13px;padding:6px 14px">← Continue Shopping</button>
+      </div>
+      <div class="cart-items">
+        ${items.map(([id,qty])=>{
+          const p=products.find(x=>x.id==id);
+          if(!p)return'';
+          return`<div class="cart-item">
+            <div class="cart-item-img">${p.emoji}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${p.name}</div>
+              <div class="cart-item-price">$${p.price.toFixed(2)} each</div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateCart(${id},-1)">−</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" onclick="updateCart(${id},1)">+</button>
+            </div>
+            <div style="font-weight:700;min-width:70px;text-align:right;color:var(--accent)">$${(p.price*qty).toFixed(2)}</div>
+            <button class="remove-btn" onclick="removeFromCart(${id})">✕</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="order-summary">
+      <div class="summary-title">Order Summary</div>
+      <div class="summary-row"><span>Subtotal (${items.reduce((s,[,q])=>s+q,0)} items)</span><span>$${subtotal.toFixed(2)}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>${shipping===0?'<span style="color:var(--success);font-weight:600">FREE</span>':'$'+shipping.toFixed(2)}</span></div>
+      <div class="summary-row"><span>Estimated Tax</span><span>$${tax.toFixed(2)}</span></div>
+      <div class="summary-row total"><span>Order Total</span><span>$${total.toFixed(2)}</span></div>
+      <div class="promo-input">
+        <input type="text" placeholder="Promo code...">
+        <button class="btn btn-ghost" style="padding:8px 14px;white-space:nowrap" onclick="showToast('Promo applied! 🎉')">Apply</button>
+      </div>
+      <button class="checkout-btn" onclick="showPage('checkout')">Proceed to Checkout →</button>
+      <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--text3)">🔒 Secure checkout · Free 30-day returns · 24/7 support</div>
+    </div>`;
+}
+
+function updateCart(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d);
+  if(!cart[id])delete cart[id];
+  updateCartBadge();
+  renderCart();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartBadge();
+  renderCart();
+}
+
+function renderCheckout(){
+  const box=document.getElementById('checkout-summary-box');
+  const items=Object.entries(cart).filter(([k,v])=>v>0);
+  const subtotal=items.reduce((s,[id,qty])=>{const p=products.find(x=>x.id==id);return s+(p?p.price*qty:0);},0);
+  const shipping=subtotal>=50?0:9.99;
+  const tax=subtotal*0.08;
+  const total=subtotal+shipping+tax;
+  document.getElementById('checkout-total').textContent='$'+total.toFixed(2);
+  if(!box)return;
+  box.innerHTML=`<div class="order-summary" style="position:sticky;top:80px">
+    <div class="summary-title">Order Review</div>
+    <div style="max-height:300px;overflow-y:auto;margin-bottom:16px">
+    ${items.map(([id,qty])=>{const p=products.find(x=>x.id==id);if(!p)return'';return`<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="width:48px;height:48px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${p.emoji}</div><div style="flex:1"><div style="font-size:13px;font-weight:500">${p.name}</div><div style="font-size:12px;color:var(--text3)">Qty: ${qty}</div></div><div style="font-size:13px;font-weight:600;color:var(--accent)">$${(p.price*qty).toFixed(2)}</div></div>`;}).join('')}
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px">
+      <div class="summary-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>${shipping===0?'FREE':'$'+shipping.toFixed(2)}</span></div>
+      <div class="summary-row"><span>Tax (8%)</span><span>$${tax.toFixed(2)}</span></div>
+      <div class="summary-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+    </div>
+  </div>`;
+}
+
+function selectPayment(el){
+  document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function placeOrder(){
+  showToast('🎉 Order placed successfully! Thank you!');
+  cart={};
+  updateCartBadge();
+  setTimeout(()=>showPage('home'),2000);
+}
+
+// ---- ADMIN ----
+function showAdmin(section){
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('sb-'+section);
+  if(el)el.classList.add('active');
+  const content=document.getElementById('admin-content');
+  if(!content)return;
+
+  const headers={
+    overview:{title:'Dashboard Overview',sub:"Welcome back! Here's what's happening in your store today."},
+    orders:{title:'Orders',sub:'Manage and track all customer orders'},
+    products:{title:'Products',sub:'Manage your product catalog and inventory'},
+    customers:{title:'Customers',sub:'View and manage customer accounts'},
+    suppliers:{title:'Suppliers',sub:'Manage your supplier relationships'},
+    shipping:{title:'Shipping',sub:'Configure shipping zones and carrier rates'},
+    analytics:{title:'Analytics',sub:'Deep dive into your store performance'},
+    settings:{title:'Settings',sub:'Configure your store preferences and features'},
+    integrations:{title:'Integrations',sub:'Connect third-party services and apps'}
+  };
+  const h=headers[section]||{title:section,sub:''};
+
+  let html=`<div class="admin-header">
+    <div><div class="admin-title">${h.title}</div><div class="admin-subtitle">${h.sub}</div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="showPage('home')">← View Store</button>
+      <button class="btn btn-primary" onclick="showToast('Feature coming soon!')">+ Add New</button>
+    </div>
+  </div>`;
+
+  if(section==='overview'){
+    html+=`<div class="admin-stats">
+      <div class="stat-card"><div class="stat-card-icon">💰</div><div class="stat-card-label">Total Revenue</div><div class="stat-card-value" style="color:var(--accent)">$48,294</div><div class="stat-card-change up">↑ 12.5% this month</div></div>
+      <div class="stat-card"><div class="stat-card-icon">📦</div><div class="stat-card-label">Total Orders</div><div class="stat-card-value">1,284</div><div class="stat-card-change up">↑ 8.2% this month</div></div>
+      <div class="stat-card"><div class="stat-card-icon">👥</div><div class="stat-card-label">Customers</div><div class="stat-card-value">9,651</div><div class="stat-card-change up">↑ 5.1% this month</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🔄</div><div class="stat-card-label">Return Rate</div><div class="stat-card-value">2.4%</div><div class="stat-card-change down">↓ 0.3% (good)</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">Revenue — Last 7 Days</div>
+        <div class="chart-sub">Daily revenue performance</div>
+        <div class="bar-chart" id="rev-chart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Sales by Category</div>
+        <div class="chart-sub">Revenue breakdown</div>
+        <div class="donut-chart">
+          <svg class="donut-svg" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1e1e2e" stroke-width="3.5"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e8c547" stroke-width="3.5" stroke-dasharray="40 60" stroke-dashoffset="25" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-dasharray="25 75" stroke-dashoffset="-15" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="20 80" stroke-dashoffset="-40" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f87171" stroke-width="3.5" stroke-dasharray="15 85" stroke-dashoffset="-60" transform="rotate(-90 18 18)"/>
+          </svg>
+          <div class="donut-hole"><div class="donut-val">100%</div><div class="donut-lbl">Total</div></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#e8c547"></div>Electronics 40%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div>Fashion 25%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>Home & Living 20%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>Beauty 15%</div>
+        </div>
+      </div>
+    </div>
+    <div class="admin-table-card">
+      <div class="table-header"><div class="table-title">Recent Orders</div><button class="action-btn" onclick="showAdmin('orders')">View All →</button></div>
+      <table><thead><tr><th>Order ID</th><th>Customer</th><th>Products</th><th>Total</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>
+        <tr><td>#ORD-7841</td><td>Sarah Johnson</td><td>Headphones, Watch</td><td>$213.99</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 7, 2026</td><td><button class="action-btn" onclick="showToast('Order #ORD-7841 details')">View</button></td></tr>
+        <tr><td>#ORD-7840</td><td>Mike Chen</td><td>Keyboard, Power Bank</td><td>$188.99</td><td><span class="status-badge status-processing">Processing</span></td><td>Apr 7, 2026</td><td><button class="action-btn" onclick="showToast('Order #ORD-7840 details')">View</button></td></tr>
+        <tr><td>#ORD-7839</td><td>Emma Wilson</td><td>Face Serum, Shaker</td><td>$48.98</td><td><span class="status-badge status-pending">Pending</span></td><td>Apr 6, 2026</td><td><button class="action-btn">View</button></td></tr>
+        <tr><td>#ORD-7838</td><td>James Carter</td><td>Yoga Mat</td><td>$38.99</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 6, 2026</td><td><button class="action-btn">View</button></td></tr>
+        <tr><td>#ORD-7837</td><td>Olivia Brown</td><td>Sunglasses, Lamp</td><td>$89.99</td><td><span class="status-badge status-cancelled">Cancelled</span></td><td>Apr 5, 2026</td><td><button class="action-btn">View</button></td></tr>
+      </tbody></table>
+    </div>`;
+  }
+
+  else if(section==='orders'){
+    html+=`<div class="filter-bar" style="margin-bottom:20px">
+      <button class="filter-chip active" onclick="this.closest('.filter-bar').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">All</button>
+      <button class="filter-chip" onclick="this.closest('.filter-bar').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Pending</button>
+      <button class="filter-chip" onclick="this.closest('.filter-bar').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Processing</button>
+      <button class="filter-chip" onclick="this.closest('.filter-bar').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Delivered</button>
+      <button class="filter-chip" onclick="this.closest('.filter-bar').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Cancelled</button>
+      <div class="search-box" style="margin-left:auto"><input type="text" placeholder="Search orders..."></div>
+    </div>
+    <div class="admin-table-card"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+      <tr><td>#ORD-7841</td><td>Sarah Johnson</td><td>2 items</td><td>$213.99</td><td>💳 Visa</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 7</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7840</td><td>Mike Chen</td><td>2 items</td><td>$188.99</td><td>🅿️ PayPal</td><td><span class="status-badge status-processing">Processing</span></td><td>Apr 7</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7839</td><td>Emma Wilson</td><td>2 items</td><td>$48.98</td><td>💳 Visa</td><td><span class="status-badge status-pending">Pending</span></td><td>Apr 6</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7838</td><td>James Carter</td><td>1 item</td><td>$38.99</td><td>💳 MC</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 6</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7837</td><td>Olivia Brown</td><td>2 items</td><td>$89.99</td><td>🅿️ PayPal</td><td><span class="status-badge status-cancelled">Cancelled</span></td><td>Apr 5</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7836</td><td>Liam Davis</td><td>1 item</td><td>$124.00</td><td>💳 Amex</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 5</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7835</td><td>Ava Martinez</td><td>3 items</td><td>$67.97</td><td>💳 Visa</td><td><span class="status-badge status-processing">Processing</span></td><td>Apr 4</td><td><button class="action-btn">View</button></td></tr>
+      <tr><td>#ORD-7834</td><td>Noah Thompson</td><td>1 item</td><td>$149.00</td><td>₿ Crypto</td><td><span class="status-badge status-delivered">Delivered</span></td><td>Apr 4</td><td><button class="action-btn">View</button></td></tr>
+    </tbody></table></div>`;
+  }
+
+  else if(section==='products'){
+    html+=`<div class="admin-table-card"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Orig. Price</th><th>Stock</th><th>Orders</th><th>Revenue</th><th>Actions</th></tr></thead><tbody>
+    ${products.map((p,i)=>{
+      const stock=Math.floor(Math.random()*200+20);
+      const orders=Math.floor(Math.random()*600+50);
+      return`<tr><td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${p.emoji}</span><div><div style="font-weight:500;font-size:13px">${p.name}</div><div style="font-size:11px;color:var(--text3)">#PRD-${p.id.toString().padStart(4,'0')}</div></div></div></td><td style="text-transform:capitalize;color:var(--text2)">${p.category}</td><td style="color:var(--accent);font-weight:600">$${p.price.toFixed(2)}</td><td style="color:var(--text3)">${p.orig?'$'+p.orig.toFixed(2):'—'}</td><td><span class="status-badge" style="background:rgba(74,222,128,0.1);color:var(--success)">${stock}</span></td><td>${orders}</td><td>$${(p.price*orders).toLocaleString()}</td><td><button class="action-btn" onclick="showToast('Edit product: ${p.name.substring(0,20)}...')">Edit</button></td></tr>`;
+    }).join('')}
+    </tbody></table></div>`;
+  }
+
+  else if(section==='customers'){
+    html+=`<div class="admin-table-card"><table><thead><tr><th>Customer</th><th>Email</th><th>Orders</th><th>Total Spent</th><th>Location</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(232,197,71,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent)">SJ</div>Sarah Johnson</div></td><td style="color:var(--text2)">sarah@email.com</td><td>14</td><td>$1,842</td><td>New York, US</td><td>Jan 2025</td><td><span class="status-badge status-delivered">VIP</span></td><td><button class="action-btn">View</button></td></tr>
+      <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(96,165,250,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#60a5fa">MC</div>Mike Chen</div></td><td style="color:var(--text2)">mike@email.com</td><td>8</td><td>$987</td><td>San Francisco, US</td><td>Mar 2025</td><td><span class="status-badge status-processing">Active</span></td><td><button class="action-btn">View</button></td></tr>
+      <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(74,222,128,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#4ade80">EW</div>Emma Wilson</div></td><td style="color:var(--text2)">emma@email.com</td><td>23</td><td>$3,241</td><td>London, UK</td><td>Nov 2024</td><td><span class="status-badge status-delivered">VIP</span></td><td><button class="action-btn">View</button></td></tr>
+      <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(248,113,113,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#f87171">JC</div>James Carter</div></td><td style="color:var(--text2)">james@email.com</td><td>5</td><td>$456</td><td>Toronto, CA</td><td>Aug 2025</td><td><span class="status-badge status-processing">Active</span></td><td><button class="action-btn">View</button></td></tr>
+      <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(232,197,71,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent)">OB</div>Olivia Brown</div></td><td style="color:var(--text2)">olivia@email.com</td><td>2</td><td>$178</td><td>Sydney, AU</td><td>Dec 2025</td><td><span class="status-badge status-pending">New</span></td><td><button class="action-btn">View</button></td></tr>
+    </tbody></table></div>`;
+  }
+
+  else if(section==='suppliers'){
+    html+=`<div class="admin-table-card"><table><thead><tr><th>Supplier</th><th>Country</th><th>Products</th><th>Avg. Ship Time</th><th>Min. Order</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      <tr><td><div style="font-weight:500">TechVault Pro</div><div style="font-size:11px;color:var(--text3)">Electronics & Gadgets</div></td><td>🇨🇳 China</td><td>342</td><td>3–5 days</td><td>$50</td><td>⭐ 4.9</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="action-btn">Manage</button></td></tr>
+      <tr><td><div style="font-weight:500">StyleHub Global</div><div style="font-size:11px;color:var(--text3)">Fashion & Apparel</div></td><td>🇹🇷 Turkey</td><td>218</td><td>5–7 days</td><td>$30</td><td>⭐ 4.7</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="action-btn">Manage</button></td></tr>
+      <tr><td><div style="font-weight:500">HomeDecor Co.</div><div style="font-size:11px;color:var(--text3)">Home & Living</div></td><td>🇮🇳 India</td><td>156</td><td>7–10 days</td><td>$20</td><td>⭐ 4.5</td><td><span class="status-badge status-processing">Review</span></td><td><button class="action-btn">Manage</button></td></tr>
+      <tr><td><div style="font-weight:500">BeautyLab Int'l</div><div style="font-size:11px;color:var(--text3)">Beauty & Wellness</div></td><td>🇰🇷 Korea</td><td>94</td><td>4–6 days</td><td>$40</td><td>⭐ 4.8</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="action-btn">Manage</button></td></tr>
+    </tbody></table></div>`;
+  }
+
+  else if(section==='shipping'){
+    html+=`<div class="settings-grid">
+      <div class="settings-card">
+        <div class="settings-card-title">Shipping Zones</div>
+        <div class="settings-card-sub">Configure rates per region</div>
+        ${[['🇺🇸 United States','Free over $50, else $9.99'],['🇨🇦 Canada','$12.99 flat rate'],['🇬🇧 United Kingdom','$14.99 flat rate'],['🇦🇺 Australia','$16.99 flat rate'],['🌍 Rest of World','$19.99 flat rate']].map(([z,r])=>`<div class="setting-row"><div><div class="setting-label">${z}</div><div class="setting-desc">${r}</div></div><button class="action-btn" onclick="showToast('Edit zone: ${z}')">Edit</button></div>`).join('')}
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-title">Carrier Integrations</div>
+        <div class="settings-card-sub">Toggle active carriers</div>
+        ${[['📦 UPS','Express & Ground',true],['✈️ FedEx','Priority & Standard',true],['📮 USPS','First Class & Priority',true],['🚀 DHL','Express Worldwide',false],['🛳️ Sea Freight','Bulk orders only',false]].map(([c,t,on])=>`<div class="setting-row"><div><div class="setting-label">${c}</div><div class="setting-desc">${t}</div></div><label class="toggle"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label></div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  else if(section==='analytics'){
+    html+=`<div class="admin-stats">
+      <div class="stat-card"><div class="stat-card-icon">👁️</div><div class="stat-card-label">Page Views</div><div class="stat-card-value">84,210</div><div class="stat-card-change up">↑ 22% this week</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🛒</div><div class="stat-card-label">Conversion Rate</div><div class="stat-card-value">3.8%</div><div class="stat-card-change up">↑ 0.4% this week</div></div>
+      <div class="stat-card"><div class="stat-card-icon">📊</div><div class="stat-card-label">Avg. Order Value</div><div class="stat-card-value">$87.40</div><div class="stat-card-change down">↓ 2.1% this week</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🔁</div><div class="stat-card-label">Repeat Customers</div><div class="stat-card-value">34%</div><div class="stat-card-change up">↑ 5% this week</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">Traffic Sources</div>
+        <div class="chart-sub">Where your customers come from</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+          ${[['Organic Search','42%','var(--accent)'],['Direct Traffic','28%','#60a5fa'],['Social Media','18%','#4ade80'],['Email Campaigns','12%','#f87171']].map(([s,p,c])=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--text2)">${s}</span><span style="font-weight:600">${p}</span></div><div style="height:6px;background:var(--bg3);border-radius:100px"><div style="height:100%;width:${p};background:${c};border-radius:100px;transition:width .5s ease"></div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Top Products by Revenue</div>
+        <div class="chart-sub">This month</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+          ${products.slice(0,5).map((p,i)=>`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">${p.emoji}</span><div style="flex:1;font-size:12px;color:var(--text2)">${p.name.substring(0,24)}...</div><span style="font-size:13px;font-weight:700;color:var(--accent)">$${(p.price*(500-i*70)).toLocaleString()}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="chart-card" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px">
+      <div class="chart-title">Revenue Last 7 Days</div>
+      <div class="chart-sub">Daily performance</div>
+      <div class="bar-chart" id="rev-chart2"></div>
+    </div>`;
+  }
+
+  else if(section==='settings'){
+    html+=`<div class="settings-grid">
+      <div class="settings-card">
+        <div class="settings-card-title">Store Details</div>
+        <div class="settings-card-sub">Basic store configuration</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Store Name</label><input type="text" value="DropShift Store" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+          <div class="form-group full"><label>Store URL</label><input type="text" value="dropshift.store" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+          <div class="form-group full"><label>Contact Email</label><input type="email" value="admin@dropshift.store" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+          <div class="form-group"><label>Currency</label><select style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — British Pound</option></select></div>
+          <div class="form-group"><label>Language</label><select style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"><option>English</option><option>Spanish</option><option>French</option><option>Arabic</option></select></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="showToast('✅ Settings saved!')">Save Changes</button>
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-title">Notifications</div>
+        <div class="settings-card-sub">Manage alert preferences</div>
+        ${[['New Order Alert','Email when order is placed',true],['Low Stock Warning','Alert when stock drops below 10',true],['Customer Review','Notify on new product review',true],['Abandoned Cart','Email on cart abandonment',true],['Payout Complete','Notify on supplier payout',false],['Daily Report','Summary email every morning',false]].map(([l,d,on])=>`<div class="setting-row"><div><div class="setting-label">${l}</div><div class="setting-desc">${d}</div></div><label class="toggle"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label></div>`).join('')}
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-title">SEO Settings</div>
+        <div class="settings-card-sub">Search engine optimization</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Meta Title</label><input type="text" value="DropShift — Premium Products at Wholesale Prices" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+          <div class="form-group full"><label>Meta Description</label><input type="text" value="Curated products from top global suppliers at unbeatable prices." style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+          <div class="form-group full"><label>Google Analytics ID</label><input type="text" placeholder="G-XXXXXXXXXX" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:var(--font-body);outline:none"></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="showToast('✅ SEO settings saved!')">Save SEO</button>
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-title">Payment Gateways</div>
+        <div class="settings-card-sub">Configure accepted payment methods</div>
+        ${[['💳 Stripe','Credit & debit card processing',true],['🅿️ PayPal','PayPal checkout',true],['🍎 Apple Pay','One-tap iOS payments',true],['🤖 Google Pay','Android & web payments',true],['₿ Crypto','Bitcoin & Ethereum',false]].map(([g,d,on])=>`<div class="setting-row"><div><div class="setting-label">${g}</div><div class="setting-desc">${d}</div></div><label class="toggle"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label></div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  else if(section==='integrations'){
+    html+=`<div class="settings-grid">
+      ${[
+        ['📦 AliExpress','Product sourcing & automated order fulfillment','Connected','status-delivered'],
+        ['📊 Google Analytics','Track store traffic, events, and conversions','Connected','status-delivered'],
+        ['📧 Mailchimp','Email marketing & abandoned cart automation','Disconnected','status-pending'],
+        ['💬 Intercom','Live customer chat & support ticketing','Connected','status-delivered'],
+        ['🔵 Facebook Pixel','Social media retargeting & advertising','Connected','status-delivered'],
+        ['📦 Oberlo','Dropshipping product import & management','Disconnected','status-pending'],
+        ['🔍 Klaviyo','Advanced email & SMS marketing','Disconnected','status-pending'],
+        ['🌟 Trustpilot','Customer reviews & reputation management','Connected','status-delivered'],
+      ].map(([name,desc,status,cls])=>`
+        <div class="settings-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div class="settings-card-title">${name}</div>
+            <span class="status-badge ${cls}">${status}</span>
+          </div>
+          <div class="settings-card-sub">${desc}</div>
+          <button class="btn ${status==='Connected'?'btn-ghost':'btn-primary'}" style="font-size:13px;padding:8px 18px" onclick="showToast('${status==='Connected'?'Configure':'Connecting to'} ${name.split(' ').slice(1).join(' ')}...')">${status==='Connected'?'Configure →':'Connect'}</button>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  content.innerHTML=html;
+
+  // Draw bar charts
+  ['rev-chart','rev-chart2'].forEach(id=>{
+    const bc=document.getElementById(id);
+    if(bc){
+      const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const vals=[4200,5800,3900,7200,6100,9400,8300];
+      const max=Math.max(...vals);
+      bc.innerHTML=days.map((d,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(vals[i]/max*100)}%" title="$${vals[i].toLocaleString()}"></div><div class="bar-label">${d}</div></div>`).join('');
+    }
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Init
+renderTrending();
+</script>
+</body>
+</html>
